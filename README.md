@@ -26,7 +26,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: staticbox-co/staging-check-action@v1.0.0
+      - uses: staticbox-co/staging-check-action@v1.0.1
         with:
           api_key: ${{ secrets.STATICBOX_API_KEY }}
           allowed_host: staging.example.com
@@ -35,6 +35,12 @@ jobs:
 ```
 
 The match is literal and case-sensitive within the first 50,000 characters of visible text. The action returns the page's `http_status` when the check succeeds. Workflow logs show the result without printing page text or the API key.
+
+## Support and privacy
+
+For help with a staging check, email [StaticBox support](mailto:hello@staticbox.co). Use [security@staticbox.co](mailto:security@staticbox.co) for security reports.
+
+[Service terms](https://staticbox.co/terms) · [Service privacy](https://staticbox.co/privacy)
 
 ## Local tests
 
