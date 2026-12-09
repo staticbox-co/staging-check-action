@@ -1,0 +1,24 @@
+name: StaticBox Staging Check
+description: Confirm a release marker on an authorized staging page in a hosted Chrome browser.
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  api_key:
+    description: StaticBox API key from an Actions secret
+    required: true
+  allowed_host:
+    description: Exact hostname of the staging site you operate
+    required: true
+  page_url:
+    description: HTTPS page on the allowed host that shows the release marker
+    required: true
+  expected_text:
+    description: Literal visible text that identifies the expected release
+    required: true
+outputs:
+  http_status:
+    description: HTTP status of the staging page after a successful check
+runs:
+  using: node24
+  main: index.js
