@@ -26,7 +26,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: staticbox-co/staging-check-action@v1.0.1
+      - uses: staticbox-co/staging-check-action@v1.0.2
         with:
           api_key: ${{ secrets.STATICBOX_API_KEY }}
           allowed_host: staging.example.com
