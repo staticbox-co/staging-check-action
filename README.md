@@ -36,6 +36,33 @@ jobs:
 
 The match is literal and case-sensitive within the first 50,000 characters of visible text. The action returns the page's `http_status` when the check succeeds. Workflow logs show the result without printing page text or the API key.
 
+## Run after a staging deployment
+
+If your deployment provider publishes [GitHub deployment statuses](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#deployment_status), run the check as soon as staging reports success. Render the full deployed commit SHA as visible text on your release page. Replace the example hostname and URL with your staging site. Use the same `staging` environment name your provider reports.
+
+Save this as `.github/workflows/staging-smoke.yml` on the branch that you deploy from.
+
+```yaml
+name: Check deployed staging release
+on: deployment_status
+permissions: {}
+concurrency:
+  group: staging-browser-check
+jobs:
+  check:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'staging'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: staticbox-co/staging-check-action@v1.0.2
+        with:
+          api_key: ${{ secrets.STATICBOX_API_KEY }}
+          allowed_host: staging.example.com
+          page_url: https://staging.example.com/releases
+          expected_text: ${{ github.event.deployment.sha }}
+```
+
+The deployment supplies the expected commit SHA. The workflow always opens the staging URL you configured. If your provider doesn't publish deployment statuses, use the manual example or add the same action step after your deploy step.
+
 ## Support and privacy
 
 For help with a staging check, email [StaticBox support](mailto:hello@staticbox.co). Use [security@staticbox.co](mailto:security@staticbox.co) for security reports.
