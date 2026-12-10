@@ -63,6 +63,10 @@ jobs:
 
 The deployment supplies the expected commit SHA. The workflow always opens the staging URL you configured. If your provider doesn't publish deployment statuses, use the manual example or add the same action step after your deploy step.
 
+## Netlify Deploy Previews
+
+Use the [Netlify build plugin](NETLIFY.md) to check the exact preview deployment and report the result in Netlify.
+
 ## Support and privacy
 
 For help with a staging check, email [StaticBox support](mailto:hello@staticbox.co). Use [security@staticbox.co](mailto:security@staticbox.co) for security reports.
