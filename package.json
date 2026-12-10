@@ -1,0 +1,17 @@
+{
+  "name": "netlify-plugin-staticbox-staging-check",
+  "version": "1.0.0",
+  "description": "Check that a Netlify Deploy Preview renders its release marker in hosted Chrome.",
+  "main": "netlify.cjs",
+  "files": ["NETLIFY.md", "manifest.yml", "netlify.cjs", "index.js"],
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/staticbox-co/staging-check-action.git"
+  },
+  "bugs": { "url": "https://github.com/staticbox-co/staging-check-action/issues" },
+  "homepage": "https://staticbox.co/staging?ref=netlify_build_plugin#pipeline",
+  "keywords": ["netlify", "netlify-plugin", "staging", "smoke-test"]
+}

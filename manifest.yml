@@ -1,0 +1,6 @@
+name: netlify-plugin-staticbox-staging-check
+inputs:
+  - name: page_path
+    description: Path to the page containing the release marker
+    required: false
+    default: /
