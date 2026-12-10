@@ -1,0 +1,20 @@
+{
+  "name": "staticbox-netlify-extension",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "netlify-extension build",
+    "test": "node --test build-event.test.cjs"
+  },
+  "dependencies": {
+    "@netlify/sdk": "5.0.6"
+  },
+  "devDependencies": {
+    "@netlify/netlify-plugin-netlify-extension": "1.2.4"
+  },
+  "overrides": {
+    "@netlify/sdk--ui-react": { "zod": "4.6.7" }
+  }
+}
