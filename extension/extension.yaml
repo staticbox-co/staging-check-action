@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=https://sdk.netlify.com/sdk/config-schema.json
+config:
+  slug: staticbox-staging-check
+  name: StaticBox Staging Check
+  use_cjs_shims: true
