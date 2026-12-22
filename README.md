@@ -4,8 +4,8 @@ Verify that your staging deployment renders the expected release marker in a rea
 
 ## Set up
 
-1. Start a [StaticBox trial](https://staticbox.co/start?ref=github_marketplace). It's free for seven days, then $5 per month per browser.
-2. Open **Connect agent** in your box and create a key. Store it as the Actions secret `STATICBOX_API_KEY`.
+1. Open [StaticBox pipeline setup](https://staticbox.co/staging?ref=github_marketplace#pipeline), choose **Open pipeline setup**, then **Create pipeline key**. Add your email in the box to keep it for the free seven-day trial. After that, it's $5 per month per browser.
+2. Store the key as the Actions secret `STATICBOX_API_KEY`.
 3. Set the page, exact staging hostname and expected text in your deployment workflow.
 
 Use a box dedicated to CI if checks can run alongside other browser sessions. For a staging page that requires sign-in, sign in once in that box's live browser. Use this action on pages you operate or are authorized to test.
