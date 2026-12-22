@@ -2,11 +2,38 @@
 
 Verify that your staging deployment renders the expected release marker in a real Chrome browser. The action checks the visible text using a StaticBox browser you control. It fails if the page returns an error, redirects to a different host or does not show the marker.
 
-## Set up
+## First run
 
-1. Open [StaticBox pipeline setup](https://staticbox.co/staging?ref=github_marketplace#pipeline), choose **Open pipeline setup**, then **Create pipeline key**. Add your email in the box to keep it for the free seven-day trial. After that, it's $5 per month per browser.
-2. Store the key as the Actions secret `STATICBOX_API_KEY`.
-3. Set the page, exact staging hostname and expected text in your deployment workflow.
+This first run checks our public sample page, so you can copy it without changes.
+
+1. Open [StaticBox pipeline setup](https://staticbox.co/staging?ref=github_marketplace#pipeline), press **Open pipeline setup**, then **Create pipeline key**. Copy the key.
+2. Close the panel, enter your email at the top of the page and type the code we send. The browser and its key then work free for seven days, no card. Without an email they stop after five minutes.
+3. In your GitHub repository, open **Settings > Secrets and variables > Actions** and save the key as a repository secret named `STATICBOX_API_KEY`.
+4. Save this file as `.github/workflows/staticbox-first-run.yml` on your default branch:
+
+```yaml
+name: StaticBox first run
+on: workflow_dispatch
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: staticbox-co/staging-check-action@v1.0.2
+        with:
+          api_key: ${{ secrets.STATICBOX_API_KEY }}
+          allowed_host: staticbox.co
+          page_url: https://staticbox.co/staging/demo
+          expected_text: Staging example
+```
+
+5. In the **Actions** tab, choose **StaticBox first run** and press **Run workflow**. The log ends with `StaticBox found the release marker (HTTP 200).`
+
+To see a failed check, change `expected_text` to `Release 2` and run it again. After the trial, StaticBox is $5 per month per browser.
+
+## Check your own site
+
+Set your exact staging hostname, the page and a text that changes with each release, such as a version number.
 
 Use a box dedicated to CI if checks can run alongside other browser sessions. For a staging page that requires sign-in, sign in once in that box's live browser. Use this action on pages you operate or are authorized to test.
 
