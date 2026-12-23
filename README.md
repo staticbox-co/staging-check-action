@@ -90,6 +90,47 @@ jobs:
 
 The deployment supplies the expected commit SHA. The workflow always opens the staging URL you configured. If your provider doesn't publish deployment statuses, use the manual example or add the same action step after your deploy step.
 
+## Check again every morning
+
+A page can break after the deploy, for example when an image or script goes missing. This workflow opens your page in the same Chrome on a timer. The run fails on console errors, failed requests and broken images, including those of other services the page loads.
+
+It uses the `STATICBOX_API_KEY` secret from the first run. Save this as `.github/workflows/staticbox-repeat-check.yml` on your default branch and put your page in `STAGING_PAGE`:
+
+```yaml
+name: StaticBox repeat check
+on:
+  schedule:
+    - cron: '17 7 * * 1-5' # weekdays at 07:17 UTC
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: staging-browser-check
+env:
+  STAGING_PAGE: https://staticbox.co/staging/demo
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the page in Chrome
+        env:
+          STATICBOX_API_KEY: ${{ secrets.STATICBOX_API_KEY }}
+        run: |
+          box() {
+            curl -sS --fail-with-body --max-time 90 "https://staticbox.co/api/browser/$1" \
+              -H "Authorization: Bearer $STATICBOX_API_KEY" \
+              -H 'Content-Type: application/json' -d "$2" -o "$1.json" ||
+              { echo "::error::StaticBox: $(jq -r '.error // "no answer"' "$1.json")"; exit 1; }
+          }
+          box navigate '{"url":"about:blank"}'
+          box check_page "{\"url\":\"$STAGING_PAGE\"}"
+          jq '{status, console_errors, bad_requests, broken_images}' check_page.json
+          jq -e '.status == 200 and .console_errors + .bad_requests + .broken_images == []' check_page.json > /dev/null
+```
+
+Press **Run workflow** once in the **Actions** tab to try it. After that GitHub starts it at the time in `cron`, sometimes a few minutes late. The browser wakes up for each run, so you don't need to keep anything open.
+
+The log shows the error messages and asset addresses of your page. If it says `payment_required`, the free seven days are over: add a card in your box to continue.
+
 ## Netlify Deploy Previews
 
 Use the [Netlify build plugin](NETLIFY.md) to check the exact preview deployment and report the result in Netlify.
