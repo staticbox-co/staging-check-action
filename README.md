@@ -35,6 +35,8 @@ To see a failed check, change `expected_text` to `Release 2` and run it again. A
 
 Set your exact staging hostname, the page and a text that changes with each release, such as a version number.
 
+To catch missing data too, choose text that your page loads, such as a product name. A heading can still be there when the rest of the page is empty. [See an example](#see-it-catch-a-broken-page).
+
 Use a box dedicated to CI if checks can run alongside other browser sessions. For a staging page that requires sign-in, sign in once in that box's live browser. Use this action on pages you operate or are authorized to test.
 
 ```yaml
@@ -128,6 +130,34 @@ jobs:
 ```
 
 Press **Run workflow** once in the **Actions** tab to try it. After that GitHub starts it at the time in `cron`, sometimes a few minutes late. The browser wakes up for each run, so you don't need to keep anything open.
+
+### See it catch a broken page
+
+These are two builds of our practice store's sale page. We left the prices file out of build 43 on purpose. Both pages answer HTTP 200.
+
+[<img src="https://raw.githubusercontent.com/staticbox-co/staticbox/b0214150077ac14207a4be10afc2dfa7f47706b4/assets/staging-before-after.png" width="720" alt="Build 43 answers HTTP 200 but shows no products, and the check fails. Build 44 shows all six products, and the check passes.">](https://github.com/staticbox-co/staticbox/discussions/72)
+
+Both are public, so you can try them. Set `STAGING_PAGE` to `https://build-43.practice-store-staging.pages.dev/sale`. The run fails and names the missing file:
+
+```json
+{
+  "status": 200,
+  "console_errors": [
+    "Uncaught SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON",
+    "Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "bad_requests": [
+    "404 https://build-43.practice-store-staging.pages.dev/sale-prices.json"
+  ],
+  "broken_images": []
+}
+```
+
+Change it to `https://build-44.practice-store-staging.pages.dev/sale`, where the file is in place, and the run passes with three empty lists.
+
+The release marker check depends on the text you choose. On build 43, the heading `Winter sale` passes and the product name `Canvas Backpack` fails.
+
+### Read the log
 
 The log shows the error messages and asset addresses of your page. If it says `payment_required`, the free seven days are over: add a card in your box to continue.
 
