@@ -131,6 +131,8 @@ jobs:
 
 Press **Run workflow** once in the **Actions** tab to try it. After that GitHub starts it at the time in `cron`, sometimes a few minutes late. The browser wakes up for each run, so you don't need to keep anything open.
 
+The log shows the error messages and asset addresses of your page. If it says `payment_required`, the free seven days are over: add a card in your box to continue.
+
 ### See it catch a broken page
 
 These are two builds of our practice store's sale page. We left the prices file out of build 43 on purpose. Both pages answer HTTP 200.
@@ -156,10 +158,6 @@ Both are public, so you can try them. Set `STAGING_PAGE` to `https://build-43.pr
 Change it to `https://build-44.practice-store-staging.pages.dev/sale`, where the file is in place, and the run passes with three empty lists.
 
 The release marker check depends on the text you choose. On build 43, the heading `Winter sale` passes and the product name `Canvas Backpack` fails.
-
-### Read the log
-
-The log shows the error messages and asset addresses of your page. If it says `payment_required`, the free seven days are over: add a card in your box to continue.
 
 ## Netlify Deploy Previews
 
